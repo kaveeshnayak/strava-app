@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Review workout data</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
+    h1 { font-size: 22px; }
+    label { display: block; font-size: 13px; color: #555; margin-top: 14px; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 15px; box-sizing: border-box; }
+    button { background: #fc4c02; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; cursor: pointer; margin-top: 20px; width: 100%; }
+    button:hover { background: #e04502; }
+    .hint { font-size: 12px; color: #888; margin-top: 4px; }
+    details { margin-top: 24px; font-size: 12px; color: #888; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+  </style>
+</head>
+<body>
+  <h1>Review before posting</h1>
+  <p class="hint">Screenshot text was auto-read — double check every field, watch OCR is often imperfect.</p>
+
+  <form action="/submit" method="post">
+    <label>Activity name</label>
+    <input type="text" name="name" value="Morning Run" required>
+
+    <label>Sport type</label>
+    <select name="sport_type">
+      <option value="Run">Run</option>
+      <option value="TrailRun">Trail Run</option>
+      <option value="Walk">Walk</option>
+      <option value="Hike">Hike</option>
+      <option value="Ride">Ride</option>
+    </select>
+
+    <label>Date &amp; time</label>
+    <input type="datetime-local" name="start_date_local" value="{{ today }}" required>
+
+    <div class="row">
+      <div>
+        <label>Distance (km)</label>
+        <input type="text" name="distance_km" value="{{ distance_km }}" placeholder="5.20">
+      </div>
+      <div>
+        <label>Duration (h:mm:ss)</label>
+        <input type="text" name="duration" value="{{ duration }}" placeholder="0:32:15">
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Avg HR (bpm)</label>
+        <input type="text" name="avg_hr" value="{{ avg_hr }}" placeholder="152">
+      </div>
+      <div>
+        <label>Max HR (bpm)</label>
+        <input type="text" name="max_hr" value="{{ max_hr }}" placeholder="178">
+      </div>
+    </div>
+
+    <label>Pace (optional, e.g. 6:12/km)</label>
+    <input type="text" name="pace" value="{{ pace }}">
+
+    <label>Extra notes (optional)</label>
+    <textarea name="notes" rows="2" placeholder="How the run felt, weather, etc."></textarea>
+
+    <button type="submit">Post to Strava</button>
+  </form>
+
+  <details>
+    <summary>Raw OCR text (debug)</summary>
+    <pre>{{ raw_text }}</pre>
+  </details>
+</body>
+</html>

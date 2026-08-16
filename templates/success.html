@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Posted to Strava</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 80px auto; padding: 0 20px; text-align: center; color: #1a1a1a; }
+    .btn { background: #fc4c02; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; text-decoration: none; display: inline-block; margin-top: 20px; }
+    .btn:hover { background: #e04502; }
+    .btn.secondary { background: #eee; color: #333; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>✅ Posted to Strava</h1>
+  <p>Your run is live.</p>
+  <a class="btn" href="{{ activity_url }}" target="_blank">View on Strava</a>
+  <a class="btn secondary" href="/">Upload another</a>
+</body>
+</html>

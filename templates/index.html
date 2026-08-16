@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Watch Screenshot → Strava</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 60px auto; padding: 0 20px; color: #1a1a1a; }
+    h1 { font-size: 22px; }
+    .card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 24px; margin-top: 24px; }
+    button, .btn { background: #fc4c02; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+    button:hover, .btn:hover { background: #e04502; }
+    input[type="file"] { display: block; margin: 16px 0; }
+    .status { font-size: 14px; color: #666; margin-bottom: 8px; }
+    .connected { color: #2e7d32; font-weight: 600; }
+    .flash { background: #fff3cd; padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <h1>🏃 Watch Screenshot → Strava</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}
+        <div class="flash">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="card">
+    {% if connected %}
+      <p class="status connected">✓ Connected to Strava</p>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <p class="status">Upload a screenshot of your run from your watch app:</p>
+        <input type="file" name="screenshot" accept="image/*" required>
+        <button type="submit">Extract data</button>
+      </form>
+    {% else %}
+      <p class="status">Connect your Strava account to get started.</p>
+      <a class="btn" href="/connect">Connect to Strava</a>
+    {% endif %}
+  </div>
+</body>
+</html>
